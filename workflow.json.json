@@ -1,0 +1,408 @@
+{
+  "name": "Automation 2 [Real Estate Automation]",
+  "nodes": [
+    {
+      "parameters": {
+        "sendTo": "sidranasir376@gmail.com",
+        "subject": "={{ $json.message.content.Subject }}New Client Details",
+        "message": "={{ $json.message.content.Body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        0
+      ],
+      "id": "bd35b093-e02d-4787-a839-db3ae825b3fd",
+      "name": "Send a message",
+      "webhookId": "0b4bc9b1-0898-4738-a322-3e52bf7f49e1",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "sLTkpjCIFwqI1Bzc",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "2203f2f6-06c7-4276-9186-11f5338147c7",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1a2ec4mKdxFChEnCjfA5afW0pZXI27bsXZppU7b5vOjA",
+          "mode": "list",
+          "cachedResultName": "Record_Customer",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a2ec4mKdxFChEnCjfA5afW0pZXI27bsXZppU7b5vOjA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a2ec4mKdxFChEnCjfA5afW0pZXI27bsXZppU7b5vOjA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        0
+      ],
+      "id": "3871d804-686c-49ea-bf95-4d59525e3726",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "URSk8FJnBRzQgBR9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.genderize.io/?",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.Name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        304,
+        0
+      ],
+      "id": "b1496aa3-ba6f-4aaf-b1c1-8eff137480bf",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "https://api.nationalize.io/?",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        496,
+        0
+      ],
+      "id": "74cbbcd2-6fc6-4a0f-90e2-3b8bbd98b176",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "url": "https://api.agify.io/?",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        704,
+        0
+      ],
+      "id": "2cb6ce73-b908-402c-a19f-8460b8117183",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1a2ec4mKdxFChEnCjfA5afW0pZXI27bsXZppU7b5vOjA",
+          "mode": "list",
+          "cachedResultName": "Record_Customer",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a2ec4mKdxFChEnCjfA5afW0pZXI27bsXZppU7b5vOjA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1a2ec4mKdxFChEnCjfA5afW0pZXI27bsXZppU7b5vOjA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ID": "={{ $('Get row(s) in sheet').item.json.ID }}",
+            "Name": "={{ $('Get row(s) in sheet').item.json.Name }}",
+            "Allocated_Budget": "={{ $('Get row(s) in sheet').item.json.Allocated_Budget }}",
+            "Gender": "={{ $('HTTP Request').item.json.gender }}",
+            "Age": "={{ $json.age }}",
+            "Nationality": "={{ $('HTTP Request1').item.json.country.first().country_id }}"
+          },
+          "matchingColumns": [
+            "ID"
+          ],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "User_No",
+              "displayName": "User_No",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Allocated_Budget",
+              "displayName": "Allocated_Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nationality",
+              "displayName": "Nationality",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        0
+      ],
+      "id": "53cf7a0b-abd2-437c-900b-233e0691d403",
+      "name": "Append or update row in sheet1",
+      "executeOnce": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "URSk8FJnBRzQgBR9",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Hi, as an Email writer, I aim to provide you with an email that I will send to my email address.\n\nBelow is the format:\nHey Asiya,\n\n```\nA new client,{{ $('Get row(s) in sheet').item.json.Name }}  has signed up. Here are the details:\n\nUser_No: {{ $('Get row(s) in sheet').item.json.User_No }}\n\nAllocated_Budget: {{ $json.Allocated_Budget }}\n\nBelow are the expected age, gender, and nationality:\n\nGender: :{{ $('HTTP Request').item.json.gender }}\n\nAge: {{ $('HTTP Request2').item.json.age }}\nNationality: {{ $('HTTP Request1').item.json.country.first().country_id }}\n\nPlease make sure to connect with them at{{ $('Get row(s) in sheet').item.json.User_No }}.\n\nThanks,\nYour Awesome Workflow.\n```\nPlease make sure that the email is in-depth with more explanation and suggestions for the sale.\nStrictly give output as JSON, not missing any key. Below is the structure. Also, make sure that the body is HTML-friendly, as I will be using via API, which supports HTML format, and I should see the email more nicely and readable.\n{\n\"Subject\" :\n\"Body\"\n}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1072,
+        0
+      ],
+      "id": "22ec2e1d-dc32-4e98-8b5d-fcfc98e0c97f",
+      "name": "Message a model",
+      "executeOnce": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "qSWn0p4oVMqyTVVi",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c51cd564-4248-4ef1-bd1b-9dc3ced73f7e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c515708079dcfc138c72ab1f2f678d9ed8da959276d5642430aa61afbccf8a47"
+  },
+  "id": "yJOuhZlmZO0uJv12",
+  "tags": [
+    {
+      "createdAt": "2025-08-27T12:27:35.166Z",
+      "updatedAt": "2025-08-27T12:27:35.166Z",
+      "id": "FevHy5AdfAKBCFGi",
+      "name": "online"
+    },
+    {
+      "createdAt": "2025-08-26T12:14:24.989Z",
+      "updatedAt": "2025-08-26T12:14:24.989Z",
+      "id": "jyBZfurPgOaTeKG7",
+      "name": "Mayank"
+    },
+    {
+      "createdAt": "2025-09-02T08:21:09.123Z",
+      "updatedAt": "2025-09-02T08:21:09.123Z",
+      "id": "muzzjtGCzbnofWIO",
+      "name": "learnn8n"
+    }
+  ]
+}

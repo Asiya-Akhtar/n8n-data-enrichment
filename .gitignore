@@ -1,0 +1,10 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+*.env
+
+# n8n local data
+.n8n/
