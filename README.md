@@ -79,9 +79,3 @@ Public endpoints used:
 3. Configure credentials for Google Sheets & Gmail  
 4. Update node fields (sheet id, tab, recipients)  
 5. **Execute Workflow**
-
----
-
-## 📜 License
-
-MIT
